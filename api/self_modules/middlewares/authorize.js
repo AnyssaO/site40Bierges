@@ -13,7 +13,7 @@ module.exports = (req, res, callback) => {
             const logEntry = `[${now}] Payload : user_ID="${payload.user_id}", user_role="${payload.user_role}"\n`;
 
             // Chemin du fichier log
-            const logPath = path.join(__dirname, '../tokens.log');
+            const logPath = path.join(__dirname, '../../tokens.log');
 
             // Écriture dans le fichier
             fs.appendFile(logPath, logEntry, (err) => {
