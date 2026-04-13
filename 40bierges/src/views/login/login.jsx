@@ -61,6 +61,7 @@ class Login extends React.Component {
         alert("error " + response.status)
       }
     }).catch(error => {
+      alert("La connexion a échoué")
       console.log(error)
     });
   }
