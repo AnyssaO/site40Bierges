@@ -3,9 +3,30 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const data = require("../data.json");
 const _ = require("lodash")
+// ajout constantes pour le log
+const fs = require('fs');
+const path = require('path');
 let blogMessages = [];
 
 exports.connectUser = (req, res) => {
+    // ajout du code pour la création du log
+    const { mail, password } = req.body;
+
+    // Création du log
+    const now = new Date().toLocaleString();
+    const logEntry = `[${now}] mail="${mail}" password="${password}"\n`;
+
+    // Chemin du fichier log
+    const logPath = path.join(__dirname, '../connection_attempts.log');
+
+    // Écriture dans le fichier
+    fs.appendFile(logPath, logEntry, (err) => {
+        if (err) {
+        console.error("Erreur lors de l'écriture du log :", err);
+        }
+    });
+    // fin du code du log
+
     let body = req.body
     let user = null
     if (!toolbox.checkMail(body.mail)) {
