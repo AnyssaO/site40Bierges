@@ -82,7 +82,9 @@ class Admin extends React.Component {
                                     <p>{user.mail} : {user.secret}</p>
                                 </div>
                             )
-                        } else {
+                        } 
+                        // added empty return (arrow function expects a return)
+                        else {
                             return (<div> </div>)
                         }
                     })}
